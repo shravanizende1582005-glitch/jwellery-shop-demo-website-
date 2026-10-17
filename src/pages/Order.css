@@ -1,0 +1,216 @@
+.order-page {
+  min-height: 70vh;
+  padding: 64px 20px 80px;
+  background: #fbf8f2;
+  color: #351b1d;
+}
+
+.order-panel {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid #eadfcf;
+  background: #fffdf9;
+}
+
+.order-eyebrow,
+.order-product span,
+.enquiry-selection span {
+  margin: 0;
+  color: #a18449;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+.order-panel h1 {
+  margin: 10px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 6vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.order-intro,
+.order-success > p:not(.order-eyebrow) {
+  color: #75666a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 28px 0;
+  padding: 14px;
+  border: 1px solid #eadfcf;
+  background: #fbf8f2;
+}
+
+.order-product img {
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+}
+
+.order-product h2,
+.enquiry-selection h2 {
+  margin: 5px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.order-product p,
+.enquiry-selection p {
+  margin: 0;
+  color: #75666a;
+  font-size: 13px;
+}
+
+.order-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.order-form label {
+  display: grid;
+  gap: 7px;
+  color: #351b1d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.order-form input,
+.order-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #d9cbb8;
+  border-radius: 0;
+  background: #fff;
+  color: #30211f;
+  font: inherit;
+}
+
+.order-form textarea {
+  resize: vertical;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+  border-color: #8c6530;
+  outline: 2px solid rgba(140, 101, 48, 0.2);
+}
+
+.order-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.order-primary-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border: 1px solid #571e2a;
+  background: #571e2a;
+  color: #fff8ed;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.order-primary-link:hover {
+  background: #3d131d;
+}
+
+.order-success {
+  text-align: center;
+}
+
+.order-success-mark {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  margin: 0 auto 22px;
+  border: 1px solid #8c6530;
+  border-radius: 50%;
+  color: #8c6530;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-success .order-primary-link {
+  margin-top: 16px;
+}
+
+.enquiry-panel {
+  max-width: 620px;
+  text-align: center;
+}
+
+.enquiry-selection {
+  margin: 30px 0 22px;
+  padding: 20px;
+  border-top: 1px solid #eadfcf;
+  border-bottom: 1px solid #eadfcf;
+}
+
+.enquiry-product-image {
+  width: min(220px, 100%);
+  aspect-ratio: 1;
+  margin: 16px auto;
+  object-fit: cover;
+}
+
+.enquiry-phone {
+  margin: 0 0 20px;
+  color: #351b1d;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.whatsapp-link {
+  width: 100%;
+  background: #176b45;
+  border-color: #176b45;
+}
+
+.whatsapp-link:hover {
+  background: #105538;
+}
+
+.direct-whatsapp-link {
+  margin-top: 10px;
+}
+
+.order-back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #571e2a;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .order-page {
+    padding: 36px 14px 54px;
+  }
+
+  .order-form-row {
+    grid-template-columns: 1fr;
+  }
+}

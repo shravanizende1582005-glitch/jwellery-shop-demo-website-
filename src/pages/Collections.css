@@ -1,0 +1,562 @@
+
+.collections-page {
+  min-height: 100vh;
+  background: #fbf8f2;
+  color: #351b1d;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.collections-page * {
+  box-sizing: border-box;
+}
+
+.collections-hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 22px;
+  text-align: center;
+  background-position: center;
+  background-size: cover;
+  transition: background-image 0.3s ease;
+}
+
+.collections-hero-content {
+  max-width: 850px;
+  color: #fffaf1;
+}
+
+.collections-eyebrow,
+.collections-small-title {
+  display: block;
+  color: #c7a45b;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.8;
+}
+
+.collections-hero h1 {
+  margin: 15px 0;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.collections-hero p {
+  max-width: 580px;
+  margin: 0 auto 28px;
+  color: #f0e6dc;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.collections-hero-btn {
+  display: inline-block;
+  padding: 14px 27px;
+  background: #c7a45b;
+  color: #351b1d;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.collections-hero-btn:hover {
+  background: #e1c782;
+  color: #351b1d;
+  transform: translateY(-2px);
+}
+
+.collections-main {
+  width: min(1200px, 100%);
+  margin: auto;
+  padding: 75px 25px 90px;
+  scroll-margin-top: 25px;
+}
+
+.collections-heading {
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.collections-heading h2 {
+  margin: 10px 0;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+}
+
+.collections-heading p {
+  color: #75666a;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.metal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.metal-card {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #eadfcf;
+  background: #fffdf9;
+  color: inherit;
+  text-align: left;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.metal-card:hover,
+.metal-card.active {
+  transform: translateY(-5px);
+  border-color: #b8954a;
+  box-shadow: 0 12px 30px rgba(57, 25, 25, 0.1);
+}
+
+.metal-image-wrap {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  background: #eadfcf;
+}
+
+.metal-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.metal-card:hover .metal-image-wrap img {
+  transform: scale(1.06);
+}
+
+.metal-explore {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 10px 12px;
+  border: 0;
+  background: rgba(55, 15, 24, 0.91);
+  color: #fff7e9;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.metal-explore:hover {
+  background: #571e2a;
+}
+
+.metal-card-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.metal-card-content h3 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.metal-card-content p {
+  margin: 0;
+  color: #75666a;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.audience-section {
+  padding-top: 75px;
+  scroll-margin-top: 25px;
+}
+
+.audience-heading {
+  margin-bottom: 25px;
+}
+
+.audience-navbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 40px;
+  padding: 8px;
+  border: 1px solid #e6d8c5;
+  background: #f5eee3;
+}
+
+.audience-link {
+  min-width: 180px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #57262e;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.audience-link:hover,
+.audience-link.active {
+  background: #571e2a;
+  color: #fff8ed;
+}
+
+.mini-nav-heading {
+  margin: 0 auto 22px;
+  text-align: center;
+}
+
+.mini-nav-heading h3 {
+  margin: 0 0 10px;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.mini-nav-heading p {
+  margin: 0;
+  color: #75666a;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Mini-navbar for categories like Ring, Chain, Kada, Bangles, etc. */
+.jewellery-mini-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto 35px;
+  padding: 18px;
+  border-top: 1px solid #e6d8c5;
+  border-bottom: 1px solid #e6d8c5;
+  background: #f6efe5;
+}
+
+.mini-nav-link {
+  padding: 11px 17px;
+  border: 1px solid #d9c6a7;
+  border-radius: 2px;
+  background: #fffdf9;
+  color: #57262e;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.mini-nav-link:hover {
+  border-color: #8c6530;
+  background: #eee1cd;
+  transform: translateY(-2px);
+}
+
+.mini-nav-link.active {
+  border-color: #571e2a;
+  background: #571e2a;
+  color: #fff8ed;
+  box-shadow: 0 4px 12px rgba(57, 25, 25, 0.12);
+}
+
+.choose-message {
+  padding: 25px;
+  border: 1px solid #eadfcf;
+  background: #fffdf9;
+  text-align: center;
+  color: #75666a;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.choose-message p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.product-section {
+  padding-top: 15px;
+  scroll-margin-top: 25px;
+}
+
+.product-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.product-heading h3 {
+  margin: 10px 0;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 500;
+}
+
+.product-heading p {
+  color: #75666a;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.jewellery-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.jewellery-product-card {
+  overflow: hidden;
+  border: 1px solid #eadfcf;
+  background: #fffdf9;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.jewellery-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(57, 25, 25, 0.1);
+}
+
+.jewellery-product-image {
+  position: relative;
+  height: 285px;
+  overflow: hidden;
+  background: #f0e7db;
+}
+
+.jewellery-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.jewellery-product-card:hover .jewellery-product-image img {
+  transform: scale(1.05);
+}
+
+.product-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 10px;
+  background: rgba(255, 251, 242, 0.94);
+  color: #57262e;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.jewellery-product-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.product-type {
+  color: #a18449;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.jewellery-product-info h4 {
+  margin: 10px 0;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.jewellery-product-info p {
+  margin: 0;
+  color: #75666a;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.jewellery-product-info .product-price {
+  margin-top: 12px;
+  color: #571e2a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.product-actions button {
+  min-height: 42px;
+  padding: 10px 8px;
+  border: 1px solid #571e2a;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.product-action-buy {
+  background: #571e2a;
+  color: #fff8ed;
+}
+
+.product-action-buy:hover {
+  background: #3d131d;
+}
+
+.product-action-enquire {
+  background: #fffdf9;
+  color: #571e2a;
+}
+
+.product-action-enquire:hover {
+  background: #f2e8d8;
+}
+
+.collection-note {
+  margin: 25px 0 0;
+  color: #75666a;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.collections-page button:focus-visible,
+.collections-page a:focus-visible {
+  outline: 3px solid #b8954a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .metal-grid,
+  .jewellery-product-grid {
+    gap: 16px;
+  }
+
+  .metal-image-wrap {
+    height: 230px;
+  }
+
+  .jewellery-product-image {
+    height: 225px;
+  }
+
+  .metal-card-content {
+    padding: 16px 10px;
+  }
+
+  .metal-card-content h3 {
+    font-size: 20px;
+  }
+
+  .jewellery-product-info {
+    padding: 16px 10px;
+  }
+
+  .mini-nav-link {
+    padding: 10px 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .collections-hero {
+    min-height: 340px;
+    padding: 50px 18px;
+  }
+
+  .collections-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .collections-hero p {
+    font-size: 13px;
+  }
+
+  .collections-main {
+    padding: 50px 16px 60px;
+  }
+
+  .metal-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .metal-image-wrap {
+    height: 290px;
+  }
+
+  .audience-section {
+    padding-top: 55px;
+  }
+
+  .audience-navbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 5px;
+  }
+
+  .audience-link {
+    min-width: 0;
+    padding: 13px 8px;
+    font-size: 11px;
+  }
+
+  .mini-nav-heading h3 {
+    font-size: 24px;
+  }
+
+  .jewellery-mini-navbar {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 14px 10px;
+  }
+
+  .mini-nav-link {
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .jewellery-product-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .jewellery-product-image {
+    height: 300px;
+  }
+
+  .product-heading h3 {
+    font-size: 27px;
+  }
+}
