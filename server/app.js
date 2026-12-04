@@ -101,6 +101,7 @@ function createApp({
   sessionStore = new FirebaseSessionStore(database),
   frontendOrigin = "http://localhost:5000",
   secureCookies = process.env.NODE_ENV === "production",
+  serveFrontend = true,
 }) {
   const app = express();
   app.disable("x-powered-by");
@@ -513,7 +514,7 @@ function createApp({
   });
 
   const buildDirectory = path.join(__dirname, "..", "build");
-  if (fs.existsSync(buildDirectory)) {
+  if (serveFrontend && fs.existsSync(buildDirectory)) {
     app.use(express.static(buildDirectory));
     app.get(/^(?!\/api\/).*/, (request, response) => {
       response.sendFile(path.join(buildDirectory, "index.html"));
