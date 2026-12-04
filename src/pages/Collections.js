@@ -1,12 +1,15 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BuyNowForm from "../components/BuyNowForm";
+import { buildBuyNowUrl } from "../utils/whatsapp";
+import { useUserAuth } from "../components/UserAuth";
 import "./Collections.css";
 
 const metalOptions = [
   { id: "gold", name: "Gold", subtitle: "Timeless gold designs" },
   { id: "diamond", name: "Diamond", subtitle: "Brilliance and elegance" },
-  { id: "silver", name: "Silver", subtitle: "Classic silver designs" },
+  { id: "silver", name: "Silver", subtitle: "Traditional and modern silver jewellery" },
 ];
 
 const categoryOptions = {
@@ -18,6 +21,7 @@ const categoryOptions = {
       "Earrings",
       "Bangles",
       "Nosepin",
+      "Necklace",
       "Ring",
     ],
   },
@@ -26,6 +30,7 @@ const categoryOptions = {
     women: [
       "Ring",
       "Necklace",
+      "Mangalsutra",
     ],
   },
   silver: {
@@ -40,6 +45,34 @@ const categoryOptions = {
     ],
   },
 };
+
+function getLinkedCollectionSelection() {
+  const searchParams = new URLSearchParams(window.location.search);
+  const metal = searchParams.get("metal");
+  const audience = searchParams.get("audience");
+  const category = searchParams.get("category");
+  const categories = categoryOptions[metal]?.[audience];
+
+  if (!categories || !categories.includes(category)) {
+    return { metal: null, audience: null, category: null, productId: null };
+  }
+  return {
+    metal,
+    audience,
+    category,
+    productId: searchParams.get("productId"),
+  };
+}
+
+function buildCollectionProductUrl(product, metal, audience, category) {
+  const url = new URL("/collections", window.location.origin);
+  url.searchParams.set("metal", metal);
+  url.searchParams.set("audience", audience);
+  url.searchParams.set("category", category);
+  url.searchParams.set("productId", product.id);
+  url.hash = `product-${product.id}`;
+  return url.href;
+}
 
 // Sample jewellery photographs.
 // Replace these URLs with your shop's actual product photos when available.
@@ -61,7 +94,7 @@ const jewelleryImages = [
 const metalImages = {
   gold: jewelleryImages[0],
   diamond: jewelleryImages[2],
-  silver: jewelleryImages[4],
+  silver: `${process.env.PUBLIC_URL}/images/silverwomenbraclet1.jpg`,
 };
 
 const mensGoldBraceletImages = [
@@ -86,11 +119,21 @@ const mensGoldchainImages = [
   `${process.env.PUBLIC_URL}/images/chainmen1.jpg`,
   `${process.env.PUBLIC_URL}/images/chainmen2.jpg`,
   `${process.env.PUBLIC_URL}/images/chainmen3.jpg`,
+  `${process.env.PUBLIC_URL}/images/goldchainmen4.jpeg`,
+  `${process.env.PUBLIC_URL}/images/goldchainmen5.jpeg`,
 ];
 const mensGoldkadaImages = [
-  `${process.env.PUBLIC_URL}/images/kadamen1.jpg`,
-  `${process.env.PUBLIC_URL}/images/kadamen2.jpg`,
-  `${process.env.PUBLIC_URL}/images/kadamen3.jpg`,
+  `${process.env.PUBLIC_URL}/images/menkada1.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada2.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada3.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada4.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada5.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada6.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada7.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada8.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada9.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada10.jpeg`,
+  `${process.env.PUBLIC_URL}/images/menkada11.jpeg`,
 ];
 
 const mensDiamondringImages = [
@@ -130,6 +173,10 @@ const womensGoldCategoryImages = {
     `${process.env.PUBLIC_URL}/images/manglsutrgold1.jpg`,
     `${process.env.PUBLIC_URL}/images/manglsutrgold2.jpg`,
     `${process.env.PUBLIC_URL}/images/magalsutrgold3.jpg`,
+    `${process.env.PUBLIC_URL}/images/goldmangalsutr4.jpeg`,
+    `${process.env.PUBLIC_URL}/images/goldmangalsutr5.jpeg`,
+    `${process.env.PUBLIC_URL}/images/goldmangalsutr6.jpeg`,
+    `${process.env.PUBLIC_URL}/images/diamondmanglsutr1.jpeg`,
   ],
   Earrings: [
     `${process.env.PUBLIC_URL}/images/goldearingwomen1.jpg`,
@@ -140,6 +187,10 @@ const womensGoldCategoryImages = {
     `${process.env.PUBLIC_URL}/images/goldbangels1.jpg`,
     `${process.env.PUBLIC_URL}/images/goldbangels2.jpg`,
     `${process.env.PUBLIC_URL}/images/goldbangels3.jpg`,
+    `${process.env.PUBLIC_URL}/images/womengoldbangle1.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldbangle2.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldbangle3.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldbangle4.jpeg`,
   ],
   Nosepin: [
     `${process.env.PUBLIC_URL}/images/goldnosepin1.jpg`,
@@ -150,6 +201,18 @@ const womensGoldCategoryImages = {
     `${process.env.PUBLIC_URL}/images/goldchainwomen1.jpg`,
     `${process.env.PUBLIC_URL}/images/goldchainwomen2.jpg`,
     `${process.env.PUBLIC_URL}/images/goldchainwomen3.jpg`,
+  ],
+  Necklace: [
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace1.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace2.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace3.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace4.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace5.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace6.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace7.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace8.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace9.jpeg`,
+    `${process.env.PUBLIC_URL}/images/womengoldnecklace10.jpeg`,
   ],
   Ring: [
     `${process.env.PUBLIC_URL}/images/goldringwomen1.jpg`,
@@ -163,11 +226,14 @@ const womensDiamondCategoryImages = {
     `${process.env.PUBLIC_URL}/images/diamondringwomen1.jpg`,
     `${process.env.PUBLIC_URL}/images/diamondringwomen2.jpg`,
     `${process.env.PUBLIC_URL}/images/diamondringwomen3.jpg`,
+    `${process.env.PUBLIC_URL}/images/diamondring1.jpeg`,
+    `${process.env.PUBLIC_URL}/images/diamondring2.jpeg`,
   ],
   Necklace: [
-    `${process.env.PUBLIC_URL}/images/diamondnecklace1.jpg`,
-    `${process.env.PUBLIC_URL}/images/diamondnecklace2.jpg`,
-    `${process.env.PUBLIC_URL}/images/diamondnecklace3.jpg`,
+    `${process.env.PUBLIC_URL}/images/diamondnecklace.jpeg`,
+  ],
+  Mangalsutra: [
+    `${process.env.PUBLIC_URL}/images/diamondmanglsutr1.jpeg`,
   ],
 };
 
@@ -208,11 +274,52 @@ const womensSilverCategoryImages = {
 
 function Collections() {
   const navigate = useNavigate();
+  const { user, openAuth } = useUserAuth();
   const audienceSectionRef = useRef(null);
-  const [selectedMetal, setSelectedMetal] = useState(null);
-  const [selectedAudience, setSelectedAudience] = useState(null);
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [linkedSelection] = useState(getLinkedCollectionSelection);
+  const [selectedMetal, setSelectedMetal] = useState(linkedSelection.metal);
+  const [selectedAudience, setSelectedAudience] = useState(linkedSelection.audience);
+  const [selectedCategory, setSelectedCategory] = useState(linkedSelection.category);
   const [metalSelectionVersion, setMetalSelectionVersion] = useState(0);
+  const [publishedProducts, setPublishedProducts] = useState([]);
+  const [productsError, setProductsError] = useState("");
+  const [buyNowProduct, setBuyNowProduct] = useState(null);
+  const productLinkScrollDone = useRef(false);
+  const closeBuyNowForm = useCallback(() => setBuyNowProduct(null), []);
+
+  useEffect(() => {
+    let active = true;
+    let requestInProgress = false;
+    const loadProducts = async () => {
+      if (requestInProgress) return;
+      requestInProgress = true;
+      try {
+        const response = await fetch("/api/products", { cache: "no-store" });
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || "Published products could not be loaded.");
+        }
+        if (!Array.isArray(payload.products)) {
+          throw new Error("The published product response is invalid.");
+        }
+        if (active) {
+          setPublishedProducts(payload.products);
+          setProductsError("");
+        }
+      } catch (error) {
+        console.error("Unable to read published products.", error);
+        if (active) setProductsError("New products are temporarily unavailable.");
+      } finally {
+        requestInProgress = false;
+      }
+    };
+    loadProducts();
+    const refreshTimer = window.setInterval(loadProducts, 10000);
+    return () => {
+      active = false;
+      window.clearInterval(refreshTimer);
+    };
+  }, []);
 
   useEffect(() => {
     if (selectedMetal) {
@@ -307,41 +414,69 @@ function Collections() {
     
 
 
-  const designs = selectedCategory
-    ? [0, 1, 2].map((number) => ({
+  const categoryImageSet = womensGoldImages
+    || womensDiamondImages
+    || womensSilverImages
+    || (isMensGoldBracelet ? mensGoldBraceletImages : null)
+    || (isMensGoldRing ? mensGoldRingImages : null)
+    || (isMensGoldEarbali ? mensGoldEarbaliImages : null)
+    || (isMensGoldChain ? mensGoldchainImages : null)
+    || (isMensGoldKada ? mensGoldkadaImages : null)
+    || (isMensDiamondRing ? mensDiamondringImages : null)
+    || (isMensDiamondbraclet ? mensDiamondbracletImages : null)
+    || (isMensSilverbraclet ? mensSilverbracletImages : null)
+    || (isMensSilverring ? mensSilverringImages : null)
+    || (isMensSilverchain ? mensSilverchainImages : null)
+    || (isMensSilverkada ? mensSilverkadaImages : null);
+
+  const sampleDesigns = selectedCategory
+    ? (categoryImageSet || [0, 1, 2]).map((image, number) => ({
         id: `${selectedMetal}-${selectedAudience}-${selectedCategory}-${number}`,
         name: `${selectedCategory} Design ${String(number + 1).padStart(2, "0")}`,
-        image: womensGoldImages
-          ? womensGoldImages[number]
-          : womensDiamondImages
-            ? womensDiamondImages[number]
-            : womensSilverImages
-              ? womensSilverImages[number]
-            : isMensGoldBracelet
-          ? mensGoldBraceletImages[number]
-          : isMensGoldRing
-            ? mensGoldRingImages[number]
-            : isMensGoldEarbali
-              ? mensGoldEarbaliImages[number]
-               : isMensGoldChain
-              ? mensGoldchainImages[number]
-               : isMensGoldKada
-              ? mensGoldkadaImages[number]
-              : isMensDiamondRing
-                ? mensDiamondringImages[number]
-                : isMensDiamondbraclet
-                ? mensDiamondbracletImages[number]
-                : isMensSilverbraclet
-                  ? mensSilverbracletImages[number]
-                  : isMensSilverring
-                  ? mensSilverringImages[number]
-                  : isMensSilverchain
-                    ? mensSilverchainImages[number]
-                    : isMensSilverkada
-                      ? mensSilverkadaImages[number]
-                      : jewelleryImages[(imageStart + number) % jewelleryImages.length],
+        image: typeof image === "string"
+          ? image
+          : jewelleryImages[(imageStart + number) % jewelleryImages.length],
       }))
     : [];
+
+  const categoryKey = (category) =>
+    String(category || "").trim().toLowerCase().replace(/s$/, "");
+  const liveDesigns = selectedCategory
+    ? publishedProducts
+        .filter(
+          (product) =>
+            product.published !== false &&
+            !(
+              selectedMetal === "diamond" &&
+              selectedAudience === "women" &&
+              selectedCategory === "Necklace" &&
+              product.id === "f75f3850-d498-4fef-b05c-84274dd526e8"
+            ) &&
+            String(product.metal || "").toLowerCase() === selectedMetal &&
+            (!product.audience ||
+              String(product.audience).toLowerCase() === selectedAudience) &&
+            categoryKey(product.category) === categoryKey(selectedCategory)
+        )
+        .map((product) => ({
+          ...product,
+          image: product.imageUrl,
+          isFirebaseProduct: true,
+        }))
+    : [];
+  const designs = [...liveDesigns, ...sampleDesigns];
+
+  useEffect(() => {
+    if (!selectedCategory || !linkedSelection.productId || productLinkScrollDone.current) {
+      return;
+    }
+    const productCard = document.getElementById(
+      `product-${linkedSelection.productId}`
+    );
+    if (productCard) {
+      productCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      productLinkScrollDone.current = true;
+    }
+  }, [linkedSelection.productId, publishedProducts, selectedCategory]);
 
   const selectedMetalName =
     metalOptions.find((metal) => metal.id === selectedMetal)?.name || "";
@@ -499,14 +634,23 @@ function Collections() {
                   <p>Explore designs from this jewellery category.</p>
                 </div>
 
+                {productsError && <p className="collection-products-error" role="status">{productsError}</p>}
+
                 <div className="jewellery-product-grid">
                   {designs.map((design, index) => (
                     <article
                       className="jewellery-product-card"
                       key={design.id}
+                      id={`product-${design.id}`}
                     >
                       <div className="jewellery-product-image">
-                        <img src={design.image} alt={design.name} />
+                        {design.image ? (
+                          <img src={design.image} alt={design.name} />
+                        ) : (
+                          <span className="jewellery-product-no-image">
+                            Image not uploaded
+                          </span>
+                        )}
                         <span className="product-number">
                           DESIGN {String(index + 1).padStart(2, "0")}
                         </span>
@@ -517,32 +661,79 @@ function Collections() {
                         </span>
                         <h4>{design.name}</h4>
                         <p>
-                          {selectedCategory} from our{" "}
-                          {selectedMetalName.toLowerCase()} collection.
+                          {design.description ||
+                            `${selectedCategory} from our ${selectedMetalName.toLowerCase()} collection.`}
                         </p>
-                        <p className="product-price">Price on request</p>
+                        {Number.isFinite(Number(design.weightGrams)) &&
+                          Number(design.weightGrams) > 0 && (
+                            <p className="product-weight">
+                              Weight:{" "}
+                              {Number(design.weightGrams).toLocaleString("en-IN", {
+                                maximumFractionDigits: 3,
+                              })}{" "}
+                              g
+                            </p>
+                          )}
+                        <p className="product-price">
+                          {Number.isFinite(Number(design.price)) &&
+                          Number(design.price) > 0
+                            ? new Intl.NumberFormat("en-IN", {
+                                style: "currency",
+                                currency: "INR",
+                                maximumFractionDigits: 2,
+                              }).format(Number(design.price))
+                            : "Price on request"}
+                        </p>
                         <div className="product-actions">
-                          <button
-                            type="button"
+                          <a
                             className="product-action-buy"
-                            onClick={() =>
-                              navigate("/buy-now", {
-                                state: {
-                                  product: design.name,
-                                  metal: selectedMetalName,
+                            href={buildBuyNowUrl(
+                              {
+                                ...design,
+                                category: selectedCategory,
+                                metal: selectedMetalName,
+                              },
+                              buildCollectionProductUrl(
+                                design,
+                                selectedMetal,
+                                selectedAudience,
+                                selectedCategory
+                              )
+                            )}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(event) => {
+                              event.preventDefault();
+                              if (!user) {
+                                openAuth();
+                                return;
+                              }
+                              setBuyNowProduct({
+                                product: {
+                                  ...design,
                                   category: selectedCategory,
+                                  metal: selectedMetalName,
                                   audience: selectedAudience,
-                                  image: design.image,
                                 },
-                              })
-                            }
+                                productUrl: buildCollectionProductUrl(
+                                  design,
+                                  selectedMetal,
+                                  selectedAudience,
+                                  selectedCategory
+                                ),
+                              });
+                            }}
                           >
                             Buy Now
-                          </button>
+                          </a>
                           <button
                             type="button"
                             className="product-action-enquire"
-                            onClick={() =>
+                            onClick={() => {
+                              if (!user) {
+                                openAuth();
+                                return;
+                              }
                               navigate("/enquire", {
                                 state: {
                                   product: design.name,
@@ -551,8 +742,8 @@ function Collections() {
                                   audience: selectedAudience,
                                   image: design.image,
                                 },
-                              })
-                            }
+                              });
+                            }}
                           >
                             Enquire Now
                           </button>
@@ -569,6 +760,14 @@ function Collections() {
               </section>
             )}
           </section>
+        )}
+        {buyNowProduct && (
+          <BuyNowForm
+            product={buyNowProduct.product}
+            productUrl={buyNowProduct.productUrl}
+            user={user}
+            onClose={closeBuyNowForm}
+          />
         )}
       </section>
     </main>

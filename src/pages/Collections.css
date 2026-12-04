@@ -351,6 +351,15 @@
   transition: transform 0.45s;
 }
 
+.jewellery-product-no-image {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #765b45;
+  font-size: 13px;
+}
+
 .jewellery-product-card:hover .jewellery-product-image img {
   transform: scale(1.05);
 }
@@ -404,6 +413,12 @@
   line-height: 1.4;
 }
 
+.jewellery-product-info .product-weight {
+  margin-top: 8px;
+  color: #75666a;
+  font-size: 12px;
+}
+
 .product-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -411,7 +426,11 @@
   margin-top: 18px;
 }
 
-.product-actions button {
+.product-actions button,
+.product-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 42px;
   padding: 10px 8px;
   border: 1px solid #571e2a;
@@ -420,6 +439,8 @@
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
+  text-align: center;
+  text-decoration: none;
 }
 
 .product-action-buy {
@@ -446,6 +467,14 @@
   font-family: Arial, sans-serif;
   font-size: 12px;
   line-height: 1.7;
+  text-align: center;
+}
+
+.collection-products-error {
+  margin: 0 0 20px;
+  color: #873e2e;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
   text-align: center;
 }
 

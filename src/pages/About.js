@@ -37,7 +37,7 @@ function About() {
           muted
           loop
           playsInline
-          //poster="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85"
+          poster={`${process.env.PUBLIC_URL}/images/goldbangels1.jpg`}
           aria-label="Jewellery showroom background video"
         >
           <source
@@ -116,8 +116,8 @@ function About() {
       <section className="about-story" id="our-story">
         <div className="about-story-image">
           <img
-            src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=85"
-            alt="Elegant jewellery display"
+            src={`${process.env.PUBLIC_URL}/images/goldbangels1.jpg`}
+            alt="Traditional gold bangles with emerald and ruby details"
             loading="lazy"
           />
 
@@ -192,7 +192,13 @@ function About() {
       </section>
 
       {/* VISIT THE STORE */}
-      <section className="about-visit">
+      <section
+        className="about-visit"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(48, 17, 25, 0.94), rgba(48, 17, 25, 0.94)), url("/images/goldbangels1.jpg")',
+        }}
+      >
         <div className="about-visit-content">
           <p className="about-section-label">YOUR STORY, YOUR STYLE</p>
 

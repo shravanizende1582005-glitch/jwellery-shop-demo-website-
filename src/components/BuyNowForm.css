@@ -1,0 +1,87 @@
+.buy-now-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 22px;
+  background: rgba(36, 16, 20, 0.72);
+}
+
+.buy-now-dialog {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: calc(100vh - 44px);
+  overflow-y: auto;
+}
+
+.buy-now-dialog h1 {
+  padding-right: 28px;
+}
+
+.buy-now-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #d9cbb8;
+  background: #fffdf9;
+  color: #571e2a;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.buy-now-close:focus-visible {
+  outline: 2px solid #8c6530;
+  outline-offset: 2px;
+}
+
+.buy-now-image-placeholder {
+  display: grid;
+  width: 82px;
+  height: 82px;
+  flex: 0 0 auto;
+  place-items: center;
+  background: #f2eee7;
+  color: #75666a;
+  font-size: 11px;
+  text-align: center;
+}
+
+.buy-now-image-status,
+.buy-now-privacy-note {
+  color: #75666a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.buy-now-image-status {
+  margin: -12px 0 18px;
+}
+
+.buy-now-privacy-note {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+.buy-now-dialog .order-form .order-primary-link:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 560px) {
+  .buy-now-backdrop {
+    align-items: start;
+    padding: 10px;
+  }
+
+  .buy-now-dialog {
+    max-height: calc(100vh - 20px);
+    padding: 24px 18px;
+  }
+}

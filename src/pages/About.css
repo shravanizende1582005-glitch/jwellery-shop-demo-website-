@@ -473,13 +473,8 @@
 .about-visit {
   position: relative;
   padding: 90px 7%;
-  background:
-    linear-gradient(
-      rgba(48, 17, 25, 0.94),
-      rgba(48, 17, 25, 0.94)
-    ),
-    url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1600&q=80")
-      center / cover;
+  background-position: center;
+  background-size: cover;
   color: white;
   text-align: center;
 }

@@ -1,61 +1,49 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { SITE_ORIGIN } from "../utils/siteOrigin";
 import "./Order.css";
 
 const whatsappNumber = "919503559814";
 
 function Enquire() {
   const { state } = useLocation();
-  const [imageFile, setImageFile] = useState(null);
+  const [customWhatsappUrl, setCustomWhatsappUrl] = useState("");
   const product = state?.product || "a jewellery design";
   const itemDetails = [state?.metal, state?.category]
     .filter(Boolean)
     .join(" ");
   const message = `Hello, I would like to enquire about ${state?.metal ? `${state.metal} ` : ""}${product}.`;
   const imageUrl = state?.image
-    ? new URL(state.image, window.location.origin).href
+    ? new URL(state.image, SITE_ORIGIN).href
     : "";
-  const whatsappMessage = imageUrl ? `${message}\n\n${imageUrl}` : message;
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
-  useEffect(() => {
-    if (!state?.image) return undefined;
+  const handleCustomizationSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const grams = formData.get("grams");
+    const budget = formData.get("budget");
+    const customizationMessage = [
+      message,
+      "",
+      ...(imageUrl ? [imageUrl, ""] : []),
+      `Desired weight: ${grams} grams`,
+      `Budget: ₹${budget}`,
+    ].join("\n");
+    const text = encodeURIComponent(customizationMessage);
+    const url = `https://wa.me/${whatsappNumber}?text=${text}`;
 
-    let isMounted = true;
-    fetch(state.image)
-      .then((response) => {
-        if (!response.ok) throw new Error("Unable to load product image");
-        return response.blob();
-      })
-      .then((blob) => {
-        const type = blob.type || "image/jpeg";
-        const extension = type.split("/")[1]?.split("+")[0] || "jpg";
-        const filename = `${product.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.${extension}`;
-        if (isMounted) setImageFile(new File([blob], filename, { type }));
-      })
-      .catch(() => {
-        if (isMounted) setImageFile(null);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [product, state?.image]);
-
-  const shareData = imageFile ? { files: [imageFile] } : null;
-  const canShareImage =
-    shareData &&
-    typeof navigator.share === "function" &&
-    typeof navigator.canShare === "function" &&
-    navigator.canShare(shareData);
+    setCustomWhatsappUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <main className="order-page">
       <section className="order-panel enquiry-panel">
         <p className="order-eyebrow">PERSONAL JEWELLERY ASSISTANCE</p>
-        <h1>Ask us on WhatsApp</h1>
+        <h1>Customize your jewellery</h1>
         <p className="order-intro">
-          Message Ramesh Kumar Pukharaj Porwal Jewellers about your selection.
+          Tell us your preferred weight and budget. Our team will help you
+          customize your selection.
         </p>
 
         <div className="enquiry-selection">
@@ -67,28 +55,52 @@ function Enquire() {
           {itemDetails && <p>{itemDetails}</p>}
         </div>
 
-        <p className="enquiry-phone">+91 95035 59814</p>
-        {canShareImage && (
-          <button
-            className="order-primary-link whatsapp-link"
-            type="button"
-            onClick={() =>
-              navigator
-                .share({ files: [imageFile], text: message, title: product })
-                .catch(() => {})
-            }
-          >
-            Share image and enquiry
-          </button>
-        )}
-        <a
-          className="order-primary-link whatsapp-link direct-whatsapp-link"
-          href={whatsappUrl}
-          target="_blank"
-          rel="noreferrer"
+        <form
+          className="order-form enquiry-form"
+          onSubmit={handleCustomizationSubmit}
         >
-          Open WhatsApp chat
-        </a>
+          <div className="order-form-row">
+            <label>
+              Desired weight (grams)
+              <input
+                name="grams"
+                type="number"
+                min="0.1"
+                step="0.1"
+                placeholder="e.g. 10"
+                required
+              />
+            </label>
+            <label>
+              Your budget (₹)
+              <input
+                name="budget"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="e.g. 50000"
+                required
+              />
+            </label>
+          </div>
+          <button className="order-primary-link whatsapp-link" type="submit">
+            Send customization request
+          </button>
+        </form>
+
+        {customWhatsappUrl && (
+          <div className="enquiry-submit-status" role="status">
+            <p>
+              Your direct WhatsApp chat is ready with the customization details
+              and product image link.
+            </p>
+            <a href={customWhatsappUrl} target="_blank" rel="noreferrer">
+              WhatsApp did not open? Open the chat
+            </a>
+          </div>
+        )}
+
+        <p className="enquiry-phone">+91 95035 59814</p>
         <Link className="order-back-link" to="/collections">
           Back to collections
         </Link>

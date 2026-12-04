@@ -73,12 +73,26 @@ button {
 
 .brand {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
   color: var(--maroon);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 22px;
   font-weight: bold;
   letter-spacing: 1px;
+}
+
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  object-fit: contain;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand small {
@@ -104,6 +118,66 @@ button {
 
 .nav-links a:hover {
   color: #a8792b;
+}
+
+.navbar .nav-links {
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.navbar-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.navbar-menu-toggle:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+.navbar-menu-toggle > span {
+  display: flex;
+  width: 21px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navbar-menu-toggle > span > span {
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+
+.navbar-login-button {
+  min-height: 38px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 9px 16px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--deep-maroon);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar-login-button:hover {
+  border-color: #f0d99f;
+  background: #f0d99f;
+}
+
+.navbar-login-button:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
 }
 
 .home-mobile-contact-actions {
@@ -809,27 +883,55 @@ button {
   }
 
   .navbar {
-    flex-direction: column;
-    gap: 18px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0;
     padding: 18px 5%;
   }
 
   .brand {
-    text-align: center;
+    flex: 1;
+    text-align: left;
     font-size: 20px;
+  }
+
+  .brand-logo {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
   }
 
   .brand small {
     font-size: 8px;
   }
 
-  .nav-links {
-    justify-content: center;
-    gap: 14px 19px;
+  .navbar-menu-toggle {
+    display: flex;
   }
 
-  .nav-links a {
-    font-size: 12px;
+  .navbar .nav-links {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 12px;
+  }
+
+  .navbar .nav-links.is-open {
+    display: flex;
+  }
+
+  .navbar .nav-links a {
+    padding: 11px 4px;
+    border-bottom: 1px solid #eadfce;
+    font-size: 14px;
+  }
+
+  .navbar .navbar-login-button {
+    margin: 12px 0 0;
   }
 
   .hero-section {
